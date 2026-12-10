@@ -18,17 +18,21 @@ jobs:
 
       - name: Download bundletool
         run: |
-          wget -q https://github.com -O bundletool.jar
+          curl -L -f -o bundletool.jar "https://github.com"
 
       - name: Generate Universal APK
         run: |
-          AAB_FILE=$(find . -maxdepth 2 -name "*.aab" | head -n 1)
-          echo "Found AAB: $AAB_FILE"
+          AAB_FILE=$(find . -maxdepth 3 -name "*.aab" | head -n 1)
+          if [ -z "$AAB_FILE" ]; then
+            echo "No .aab file found in repository!"
+            exit 1
+          fi
+          echo "Converting: $AAB_FILE"
           java -jar bundletool.jar build-apks \
             --bundle="$AAB_FILE" \
             --output=app.apks \
             --mode=universal
-          unzip app.apks -d output_apk
+          unzip -o app.apks -d output_apk
 
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
