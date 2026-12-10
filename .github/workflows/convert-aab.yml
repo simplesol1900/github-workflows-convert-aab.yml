@@ -1,7 +1,7 @@
 name: Convert AAB to APK
 
 on:
-  workflow_dispatch: # Allows you to run this manually with a button click
+  workflow_dispatch:
 
 jobs:
   build-apk:
@@ -22,8 +22,10 @@ jobs:
 
       - name: Generate Universal APK
         run: |
+          AAB_FILE=$(find . -maxdepth 2 -name "*.aab" | head -n 1)
+          echo "Found AAB: $AAB_FILE"
           java -jar bundletool.jar build-apks \
-            --bundle=app-release.aab \
+            --bundle="$AAB_FILE" \
             --output=app.apks \
             --mode=universal
           unzip app.apks -d output_apk
