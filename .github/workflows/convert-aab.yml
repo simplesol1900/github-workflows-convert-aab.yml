@@ -17,8 +17,10 @@ jobs:
           java-version: '17'
 
       - name: Download bundletool
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          curl -L -f -o bundletool.jar "https://github.com"
+          gh release download --repo google/bundletool --pattern "bundletool-all-*.jar" -O bundletool.jar
 
       - name: Generate Universal APK
         run: |
@@ -39,3 +41,4 @@ jobs:
         with:
           name: universal-apk
           path: output_apk/universal.apk
+
