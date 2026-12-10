@@ -9,6 +9,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          lfs: true
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -29,16 +31,18 @@ jobs:
             echo "No .aab file found in repository!"
             exit 1
           fi
-          echo "Converting: $AAB_FILE"
+          echo "Found AAB: $AAB_FILE ($(du -h "$AAB_FILE" | cut -f1))"
           java -jar bundletool.jar build-apks \
             --bundle="$AAB_FILE" \
             --output=app.apks \
             --mode=universal
           unzip -o app.apks -d output_apk
+          ls -lh output_apk/universal.apk
 
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
           name: universal-apk
           path: output_apk/universal.apk
+
 
