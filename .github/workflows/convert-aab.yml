@@ -23,7 +23,7 @@ jobs:
       - name: Generate Universal APK
         run: |
           java -jar bundletool.jar build-apks \
-            --bundle=app.aab \
+            --bundle=app-release.aab \
             --output=app.apks \
             --mode=universal
           unzip app.apks -d output_apk
